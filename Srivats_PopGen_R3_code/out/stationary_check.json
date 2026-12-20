@@ -1,0 +1,77 @@
+{
+ "N": 500,
+ "T": 6000,
+ "R": 40000,
+ "seed": 20261111,
+ "nbins": 40,
+ "checks": {
+  "0.25": {
+   "V": {
+    "chi2_vs_discrete": 40.46658460927409,
+    "df": 39,
+    "p_value_vs_discrete": 0.40541146603624784,
+    "tv_discrete_vs_diffusion": 0.005731347627786848,
+    "max_abs_dev_sim_vs_discrete": 0.0019337548052532488
+   },
+   "s": {
+    "chi2_vs_discrete": 42.71959864326371,
+    "df": 39,
+    "p_value_vs_discrete": 0.314381909121288,
+    "tv_discrete_vs_diffusion": 0.010977902143497947,
+    "max_abs_dev_sim_vs_discrete": 0.002151697099602265
+   },
+   "frac_at_boundary": 0.171475
+  },
+  "0.5": {
+   "V": {
+    "chi2_vs_discrete": 39.186019315355345,
+    "df": 39,
+    "p_value_vs_discrete": 0.46153179510018183,
+    "tv_discrete_vs_diffusion": 0.00739771383213883,
+    "max_abs_dev_sim_vs_discrete": 0.0020940136598938536
+   },
+   "s": {
+    "chi2_vs_discrete": 38.3074059649744,
+    "df": 39,
+    "p_value_vs_discrete": 0.5012774908586266,
+    "tv_discrete_vs_diffusion": 0.010547729047588092,
+    "max_abs_dev_sim_vs_discrete": 0.001736556892023424
+   },
+   "frac_at_boundary": 0.034075
+  },
+  "1.0": {
+   "V": {
+    "chi2_vs_discrete": 33.063894756554,
+    "df": 39,
+    "p_value_vs_discrete": 0.7366486120449818,
+    "tv_discrete_vs_diffusion": 0.00886868165524382,
+    "max_abs_dev_sim_vs_discrete": 0.0018635859814679148
+   },
+   "s": {
+    "chi2_vs_discrete": 39.265096086737,
+    "df": 39,
+    "p_value_vs_discrete": 0.45799663558666337,
+    "tv_discrete_vs_diffusion": 0.007327266059764972,
+    "max_abs_dev_sim_vs_discrete": 0.0020121304639187723
+   },
+   "frac_at_boundary": 0.0019
+  },
+  "2.0": {
+   "V": {
+    "chi2_vs_discrete": 40.14069144532719,
+    "df": 39,
+    "p_value_vs_discrete": 0.41944462831275864,
+    "tv_discrete_vs_diffusion": 0.010520940830698496,
+    "max_abs_dev_sim_vs_discrete": 0.0023456925086567937
+   },
+   "s": {
+    "chi2_vs_discrete": 27.450102940854126,
+    "df": 37,
+    "p_value_vs_discrete": 0.8736597327605433,
+    "tv_discrete_vs_diffusion": 0.005518794155581472,
+    "max_abs_dev_sim_vs_discrete": 0.0021055799330107067
+   },
+   "frac_at_boundary": 0.0
+  }
+ }
+}

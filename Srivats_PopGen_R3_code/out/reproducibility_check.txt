@@ -1,0 +1,17 @@
+exit codes: selection 0 initial_law 0 chain 0 verify 0 validate 0 benchmark 0 tables 0 benchfig 0 stationary 0
+wall: selection 35 s, verify+validate 56 s, benchmark 315 s, tables+fig 2 s, stationary 85 s
+benchmark_results.json: 868 values compared (runtime excluded), 0 differ
+benchmark_raw.npz: 56 of 56 arrays identical
+table rows: 9 of 9 files identical
+make_tables log identical: True
+stationary_check.json identical: True
+stationary samples: 4 of 4 arrays identical
+verify_identities.py: 225 PASS, 0 FAIL; check lines identical to saved log: True
+validate_exact_tables.py output identical apart from timings: True
+selection_information.json: 2527 values compared (runtime excluded), 0 differ
+selection_information.py output identical to saved log apart from the run time: True
+initial_law_sensitivity.json: 266 values compared (runtime excluded), 0 differ
+initial_law_sensitivity.py output identical to saved log apart from the run time: True
+chain_relative_entropy.json: 751 values compared (runtime excluded), 0 differ
+chain_relative_entropy.py output identical to saved log apart from the run time: True
+DONE

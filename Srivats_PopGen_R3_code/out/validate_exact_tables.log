@@ -1,0 +1,6 @@
+Ne=20 t=5 S=10 uniform: sum A=1.000000000000  TV(emp,exact)=0.0111  chi2=415.1 on 387 cells  (0.4s)
+Ne=30 t=8 S=15 beta: sum A=1.000000000000  TV(emp,exact)=0.0143  chi2=706.8 on 747 cells  (0.5s)
+E[(x-y)^2]: exact table 0.03759924  vs closed form 0.03759924  rel diff 4.79e-13
+Fisher info about Ne at Ne=50: I1=2.799614e-04, exact CRB rel (L=100) = 0.1195, Gaussian bound with exact accumulation (Table 2) = 0.1645  (0.0s)
+table Ne=1000: 2.5s, sum=1.0000000000
+table Ne=2000: 9.0s, sum=1.0000000001

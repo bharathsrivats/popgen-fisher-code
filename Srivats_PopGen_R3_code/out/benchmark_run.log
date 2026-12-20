@@ -1,0 +1,73 @@
+
+=== Regime A: init=uniform L=100 t=20 S0=St=100 R=3000 ===
+  likelihood tables for 52 grid values of Ne in [10, 5000]: 232s
+  Ne=   50  (5s)  CRB exact 0.120  Gauss 0.164  referee 0.141
+     NT         median Ne      58.4  med.rel.bias  +16.7% [+16.0,+17.2]  rel.RMSE(1/Ne) 0.173 [0.170,0.176]  rel.sd 0.101  P(inf) 0.0%  CV(finite) 0.120
+     PK         median Ne      51.9  med.rel.bias   +3.9% [ +3.3, +4.5]  rel.RMSE(1/Ne) 0.127 [0.124,0.130]  rel.sd 0.123  P(inf) 0.0%  CV(finite) 0.129
+     PKx        median Ne      46.7  med.rel.bias   -6.5% [ -7.0, -5.8]  rel.RMSE(1/Ne) 0.171 [0.166,0.176]  rel.sd 0.152  P(inf) 0.0%  CV(finite) 0.143
+     JR         median Ne      55.3  med.rel.bias  +10.7% [+10.0,+11.4]  rel.RMSE(1/Ne) 0.153 [0.150,0.157]  rel.sd 0.123  P(inf) 0.0%  CV(finite) 0.139
+     ML_flat    median Ne      50.7  med.rel.bias   +1.5% [ +1.0, +2.0]  rel.RMSE(1/Ne) 0.121 [0.118,0.124]  rel.sd 0.121  P(inf) 0.0%  CV(finite) 0.124
+     ML_oracle  median Ne      50.4  med.rel.bias   +0.9% [ +0.4, +1.5]  rel.RMSE(1/Ne) 0.121 [0.118,0.124]  rel.sd 0.121  P(inf) 0.0%  CV(finite) 0.123
+     PKo        median Ne      50.7  med.rel.bias   +1.3% [ +0.4, +2.2]  rel.RMSE(1/Ne) 0.167 [0.162,0.172]  rel.sd 0.167  P(inf) 0.0%  CV(finite) 0.166
+  Ne=  100  (5s)  CRB exact 0.138  Gauss 0.164  referee 0.141
+     NT         median Ne     109.1  med.rel.bias   +9.1% [ +8.5, +9.9]  rel.RMSE(1/Ne) 0.147 [0.144,0.151]  rel.sd 0.124  P(inf) 0.0%  CV(finite) 0.139
+     PK         median Ne     101.5  med.rel.bias   +1.5% [ +0.8, +2.1]  rel.RMSE(1/Ne) 0.141 [0.137,0.144]  rel.sd 0.140  P(inf) 0.0%  CV(finite) 0.146
+     PKx        median Ne      96.1  med.rel.bias   -3.9% [ -4.6, -3.2]  rel.RMSE(1/Ne) 0.164 [0.160,0.168]  rel.sd 0.156  P(inf) 0.0%  CV(finite) 0.153
+     JR         median Ne     106.1  med.rel.bias   +6.1% [ +5.3, +6.9]  rel.RMSE(1/Ne) 0.151 [0.147,0.154]  rel.sd 0.142  P(inf) 0.0%  CV(finite) 0.154
+     ML_flat    median Ne     101.7  med.rel.bias   +1.7% [ +1.1, +2.3]  rel.RMSE(1/Ne) 0.136 [0.133,0.140]  rel.sd 0.136  P(inf) 0.0%  CV(finite) 0.142
+     ML_oracle  median Ne     100.8  med.rel.bias   +0.8% [ +0.3, +1.5]  rel.RMSE(1/Ne) 0.136 [0.133,0.140]  rel.sd 0.136  P(inf) 0.0%  CV(finite) 0.142
+     PKo        median Ne     101.1  med.rel.bias   +1.1% [ +0.3, +1.6]  rel.RMSE(1/Ne) 0.162 [0.157,0.166]  rel.sd 0.162  P(inf) 0.0%  CV(finite) 0.167
+  Ne=  250  (5s)  CRB exact 0.168  Gauss 0.181  referee 0.141
+     NT         median Ne     262.2  med.rel.bias   +4.9% [ +4.0, +5.6]  rel.RMSE(1/Ne) 0.163 [0.159,0.167]  rel.sd 0.158  P(inf) 0.0%  CV(finite) 0.175
+     PK         median Ne     251.0  med.rel.bias   +0.4% [ -0.4, +1.2]  rel.RMSE(1/Ne) 0.169 [0.165,0.173]  rel.sd 0.169  P(inf) 0.0%  CV(finite) 0.179
+     PKx        median Ne     245.0  med.rel.bias   -2.0% [ -2.8, -1.2]  rel.RMSE(1/Ne) 0.179 [0.174,0.183]  rel.sd 0.176  P(inf) 0.0%  CV(finite) 0.182
+     JR         median Ne     256.0  med.rel.bias   +2.4% [ +1.5, +3.4]  rel.RMSE(1/Ne) 0.173 [0.169,0.177]  rel.sd 0.172  P(inf) 0.0%  CV(finite) 0.187
+     ML_flat    median Ne     254.2  med.rel.bias   +1.7% [ +0.9, +2.4]  rel.RMSE(1/Ne) 0.165 [0.161,0.169]  rel.sd 0.165  P(inf) 0.0%  CV(finite) 0.177
+     ML_oracle  median Ne     251.9  med.rel.bias   +0.7% [ -0.1, +1.6]  rel.RMSE(1/Ne) 0.165 [0.161,0.169]  rel.sd 0.165  P(inf) 0.0%  CV(finite) 0.176
+     PKo        median Ne     251.3  med.rel.bias   +0.5% [ -0.2, +1.5]  rel.RMSE(1/Ne) 0.180 [0.176,0.185]  rel.sd 0.180  P(inf) 0.0%  CV(finite) 0.190
+  Ne=  500  (7s)  CRB exact 0.205  Gauss 0.215  referee 0.141
+     NT         median Ne     524.9  med.rel.bias   +5.0% [ +4.1, +6.2]  rel.RMSE(1/Ne) 0.207 [0.202,0.212]  rel.sd 0.203  P(inf) 0.0%  CV(finite) 0.227
+     PK         median Ne     508.6  med.rel.bias   +1.7% [ +0.8, +2.8]  rel.RMSE(1/Ne) 0.212 [0.206,0.217]  rel.sd 0.212  P(inf) 0.0%  CV(finite) 0.229
+     PKx        median Ne     501.3  med.rel.bias   +0.3% [ -0.7, +1.4]  rel.RMSE(1/Ne) 0.217 [0.211,0.223]  rel.sd 0.217  P(inf) 0.0%  CV(finite) 0.231
+     JR         median Ne     516.1  med.rel.bias   +3.2% [ +2.1, +4.3]  rel.RMSE(1/Ne) 0.217 [0.212,0.223]  rel.sd 0.217  P(inf) 0.0%  CV(finite) 0.239
+     ML_flat    median Ne     513.9  med.rel.bias   +2.8% [ +1.8, +3.7]  rel.RMSE(1/Ne) 0.208 [0.203,0.214]  rel.sd 0.208  P(inf) 0.0%  CV(finite) 0.227
+     ML_oracle  median Ne     510.0  med.rel.bias   +2.0% [ +1.2, +3.0]  rel.RMSE(1/Ne) 0.207 [0.201,0.212]  rel.sd 0.207  P(inf) 0.0%  CV(finite) 0.222
+     PKo        median Ne     511.0  med.rel.bias   +2.2% [ +1.1, +3.2]  rel.RMSE(1/Ne) 0.219 [0.213,0.225]  rel.sd 0.218  P(inf) 0.0%  CV(finite) 0.237
+  Ne= 1000  (13s)  CRB exact 0.274  Gauss 0.286  referee 0.141
+     NT         median Ne    1036.8  med.rel.bias   +3.7% [ +2.6, +5.0]  rel.RMSE(1/Ne) 0.275 [0.269,0.282]  rel.sd 0.275  P(inf) 0.0%  CV(finite) 0.376
+     PK         median Ne    1008.4  med.rel.bias   +0.8% [ -0.4, +2.1]  rel.RMSE(1/Ne) 0.283 [0.276,0.290]  rel.sd 0.282  P(inf) 0.0%  CV(finite) 0.372
+     PKx        median Ne     998.6  med.rel.bias   -0.1% [ -1.3, +1.0]  rel.RMSE(1/Ne) 0.287 [0.280,0.294]  rel.sd 0.287  P(inf) 0.0%  CV(finite) 0.374
+     JR         median Ne    1014.0  med.rel.bias   +1.4% [ -0.2, +2.7]  rel.RMSE(1/Ne) 0.292 [0.285,0.299]  rel.sd 0.292  P(inf) 0.0%  CV(finite) 0.381
+     ML_flat    median Ne    1018.9  med.rel.bias   +1.9% [ +0.6, +3.3]  rel.RMSE(1/Ne) 0.279 [0.272,0.286]  rel.sd 0.279  P(inf) 0.1%  CV(finite) 0.340
+     ML_oracle  median Ne    1007.3  med.rel.bias   +0.7% [ -0.7, +1.8]  rel.RMSE(1/Ne) 0.275 [0.268,0.282]  rel.sd 0.275  P(inf) 0.1%  CV(finite) 0.329
+     PKo        median Ne    1015.6  med.rel.bias   +1.6% [ +0.2, +2.5]  rel.RMSE(1/Ne) 0.289 [0.282,0.297]  rel.sd 0.289  P(inf) 0.0%  CV(finite) 0.383
+
+=== Regime B: init=beta L=50 t=10 S0=St=25 R=2000 ===
+  likelihood tables for 52 grid values of Ne in [8, 6000]: 62s
+  Ne=   50  (3s)  CRB exact 0.257  Gauss 0.299  referee 0.200
+     NT         median Ne      66.6  med.rel.bias  +33.1% [+31.3,+35.1]  rel.RMSE(1/Ne) 0.315 [0.308,0.323]  rel.sd 0.208  P(inf) 0.0%  CV(finite) 0.322
+     PK         median Ne      59.7  med.rel.bias  +19.3% [+17.9,+21.1]  rel.RMSE(1/Ne) 0.281 [0.274,0.289]  rel.sd 0.241  P(inf) 0.0%  CV(finite) 0.329
+     PKx        median Ne      56.2  med.rel.bias  +12.4% [+11.1,+14.1]  rel.RMSE(1/Ne) 0.283 [0.274,0.291]  rel.sd 0.269  P(inf) 0.0%  CV(finite) 0.341
+     JR         median Ne      53.4  med.rel.bias   +6.9% [ +4.7, +9.3]  rel.RMSE(1/Ne) 0.312 [0.302,0.322]  rel.sd 0.309  P(inf) 0.0%  CV(finite) 0.417
+     ML_flat    median Ne      47.3  med.rel.bias   -5.3% [ -6.8, -3.7]  rel.RMSE(1/Ne) 0.275 [0.264,0.285]  rel.sd 0.263  P(inf) 0.0%  CV(finite) 0.270
+     ML_oracle  median Ne      51.1  med.rel.bias   +2.2% [ +1.0, +3.8]  rel.RMSE(1/Ne) 0.256 [0.248,0.264]  rel.sd 0.256  P(inf) 0.0%  CV(finite) 0.288
+     PKo        median Ne      59.7  med.rel.bias  +19.4% [+15.9,+21.8]  rel.RMSE(1/Ne) 5.039 [2.404,7.060]  rel.sd 5.032  P(inf) 0.0%  CV(finite) 0.581
+  Ne=  200  (4s)  CRB exact 0.500  Gauss 0.536  referee 0.200
+     NT         median Ne     248.3  med.rel.bias  +24.1% [+20.6,+29.2]  rel.RMSE(1/Ne) 0.490 [0.476,0.505]  rel.sd 0.455  P(inf) 2.5%  CV(finite) 5.837
+     PK         median Ne     221.4  med.rel.bias  +10.7% [ +7.5,+15.3]  rel.RMSE(1/Ne) 0.499 [0.484,0.515]  rel.sd 0.492  P(inf) 2.1%  CV(finite) 2.134
+     PKx        median Ne     214.7  med.rel.bias   +7.3% [ +3.8,+11.8]  rel.RMSE(1/Ne) 0.517 [0.501,0.533]  rel.sd 0.514  P(inf) 2.1%  CV(finite) 2.148
+     JR         median Ne     209.9  med.rel.bias   +4.9% [ +1.5, +7.8]  rel.RMSE(1/Ne) 0.622 [0.602,0.642]  rel.sd 0.622  P(inf) 4.3%  CV(finite) 1.952
+     ML_flat    median Ne     165.3  med.rel.bias  -17.3% [-19.2,-14.7]  rel.RMSE(1/Ne) 0.591 [0.569,0.611]  rel.sd 0.541  P(inf) 0.4%  CV(finite) 0.998
+     ML_oracle  median Ne     201.2  med.rel.bias   +0.6% [ -2.1, +3.9]  rel.RMSE(1/Ne) 0.505 [0.489,0.521]  rel.sd 0.504  P(inf) 1.4%  CV(finite) 1.330
+     PKo        median Ne     244.5  med.rel.bias  +22.2% [+17.6,+26.8]  rel.RMSE(1/Ne) 0.948 [0.776,1.153]  rel.sd 0.947  P(inf) 5.9%  CV(finite) 11.791
+  Ne=  800  (4s)  CRB exact 1.450  Gauss 1.514  referee 0.200
+     NT         median Ne    1141.1  med.rel.bias  +42.6% [+29.3,+61.5]  rel.RMSE(1/Ne) 1.374 [1.334,1.415]  rel.sd 1.357  P(inf) 29.5%  CV(finite) 4.376
+     PK         median Ne     879.5  med.rel.bias   +9.9% [ +1.5,+20.4]  rel.RMSE(1/Ne) 1.440 [1.396,1.485]  rel.sd 1.440  P(inf) 25.2%  CV(finite) 8.608
+     PKx        median Ne     859.7  med.rel.bias   +7.5% [ -0.8,+17.0]  rel.RMSE(1/Ne) 1.480 [1.433,1.527]  rel.sd 1.480  P(inf) 25.2%  CV(finite) 8.617
+     JR         median Ne     923.6  med.rel.bias  +15.4% [ +4.5,+29.2]  rel.RMSE(1/Ne) 1.804 [1.745,1.863]  rel.sd 1.804  P(inf) 30.2%  CV(finite) 4.385
+     ML_flat    median Ne     502.6  med.rel.bias  -37.2% [-40.2,-33.2]  rel.RMSE(1/Ne) 1.689 [1.625,1.753]  rel.sd 1.490  P(inf) 16.4%  CV(finite) 1.090
+     ML_oracle  median Ne     879.0  med.rel.bias   +9.9% [ -0.8,+21.5]  rel.RMSE(1/Ne) 1.274 [1.219,1.323]  rel.sd 1.255  P(inf) 29.3%  CV(finite) 0.992
+     PKo        median Ne    1126.3  med.rel.bias  +40.8% [+22.7,+61.4]  rel.RMSE(1/Ne) 35.859 [2.183,62.036]  rel.sd 35.849  P(inf) 33.5%  CV(finite) 3.603
+
+Done in 338s
+exit 0

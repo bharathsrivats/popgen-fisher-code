@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Code for: Genetic drift as inverse Fisher information: an information-geometric note on the Wright-Fisher diffusion"
+authors:
+  - family-names: Srivats
+    given-names: Bharath G.
+    orcid: "https://orcid.org/0009-0004-7889-6502"
+version: 1.1.0
+repository-code: "https://github.com/bharathsrivats/popgen-fisher-code"

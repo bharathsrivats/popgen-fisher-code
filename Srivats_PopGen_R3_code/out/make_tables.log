@@ -1,0 +1,43 @@
+max bootstrap half-width, bias A: 1.46 pp; rmse A: 0.0074; bias B: 16.08 pp; rmse B: 0.0641
+A Ne=50: (bound/RMSE)^2 PK = 0.882, JR = 0.607; exact/Gaussian information ratio = 1.89; drift signal exact 0.1821 vs linear 0.2000; I1 = 2.7996e-04
+A Ne=100: (bound/RMSE)^2 PK = 0.961, JR = 0.837; exact/Gaussian information ratio = 1.42; drift signal exact 0.0954 vs linear 0.1000; I1 = 5.2617e-05
+A Ne=250: (bound/RMSE)^2 PK = 0.991, JR = 0.942; exact/Gaussian information ratio = 1.16; drift signal exact 0.0392 vs linear 0.0400; I1 = 5.6676e-06
+A Ne=500: (bound/RMSE)^2 PK = 0.937, JR = 0.889; exact/Gaussian information ratio = 1.10; drift signal exact 0.0198 vs linear 0.0200; I1 = 9.5262e-07
+A Ne=1000: (bound/RMSE)^2 PK = 0.941, JR = 0.882; exact/Gaussian information ratio = 1.09; drift signal exact 0.0100 vs linear 0.0100; I1 = 1.3311e-07
+B Ne=50: CRB exact 0.257; monomorphic-in-both fraction 0.140
+B Ne=200: CRB exact 0.500; monomorphic-in-both fraction 0.126
+B Ne=800: CRB exact 1.450; monomorphic-in-both fraction 0.115
+A monomorphic fractions: [0.0, 0.0, 0.0, 0.0, 0.0]
+
+RMSE of 1/Ne relative to the exact bound, regime A (Fig. 2b):
+  Ne=   50: NT=1.448  PK=1.065  PKx=1.430  JR=1.284  ML_flat=1.012  ML_oracle=1.012
+  Ne=  100: NT=1.069  PK=1.020  PKx=1.189  JR=1.093  ML_flat=0.988  ML_oracle=0.990
+  Ne=  250: NT=0.969  PK=1.005  PKx=1.065  JR=1.031  ML_flat=0.980  ML_oracle=0.980
+  Ne=  500: NT=1.008  PK=1.033  PKx=1.059  JR=1.061  ML_flat=1.017  ML_oracle=1.009
+  Ne= 1000: NT=1.005  PK=1.031  PKx=1.048  JR=1.065  ML_flat=1.017  ML_oracle=1.003
+  moment estimators, Ne >= 250: ratio range 0.969 to 1.065; Ne = 50: 1.065 to 1.448
+
+Census-weighted comparison PKo (true h0 = p0(1-p0) weights, exact inversion), regime A:
+  Ne=   50: rel.RMSE(1/Ne) 0.167 [0.162, 0.172]  (PK 0.127, bound 0.120)
+  Ne=  100: rel.RMSE(1/Ne) 0.162 [0.157, 0.166]  (PK 0.141, bound 0.138)
+  Ne=  250: rel.RMSE(1/Ne) 0.180 [0.176, 0.185]  (PK 0.169, bound 0.168)
+  Ne=  500: rel.RMSE(1/Ne) 0.219 [0.213, 0.225]  (PK 0.212, bound 0.205)
+  Ne= 1000: rel.RMSE(1/Ne) 0.289 [0.282, 0.297]  (PK 0.283, bound 0.274)
+
+Paired bootstrap (2000 resamples), RMSE(NT) - RMSE(PK), relative RMSE of 1/Ne, regime A:
+  Ne=   50: +0.0458  95% interval [+0.0431, +0.0484]
+  Ne=  100: +0.0067  95% interval [+0.0041, +0.0091]
+  Ne=  250: -0.0060  95% interval [-0.0076, -0.0044]
+  Ne=  500: -0.0050  95% interval [-0.0063, -0.0037]
+  Ne= 1000: -0.0071  95% interval [-0.0083, -0.0061]
+
+Paired bootstrap (2000 resamples), RMSE(PKo) - RMSE(PK), relative RMSE of 1/Ne, regime A:
+  Ne=   50: +0.0395  95% interval [+0.0358, +0.0432]
+  Ne=  100: +0.0209  95% interval [+0.0185, +0.0231]
+  Ne=  250: +0.0117  95% interval [+0.0098, +0.0135]
+  Ne=  500: +0.0070  95% interval [+0.0053, +0.0087]
+  Ne= 1000: +0.0069  95% interval [+0.0053, +0.0085]
+
+Share of loci monomorphic for the same allele in both samples (dropped by moment estimators):
+  regime A: [0.0, 0.0, 0.0, 0.0, 0.0]
+  regime B: [0.14, 0.126, 0.115]

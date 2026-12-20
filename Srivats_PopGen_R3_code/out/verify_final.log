@@ -1,0 +1,270 @@
+==============================================================================
+A. Fisher information and the inverse-information (cometric) identity
+==============================================================================
+  [PASS] A1  I(V) = sum_x f (d log f/dV)^2 = 1/(1-V^2)
+  [PASS] A2  a_V = (dV/dp)^2 a_p = (1-V^2)/(2N)
+  [PASS] A3  a_V = 1/(2N I(V))
+  [PASS] A4  Var(V' | V) = (1-V^2)/(2N) exactly for one binomial generation
+  [PASS] A5  Cramer-Rao bound 1/(2N I(V)) equals the exact one-generation variance
+  [PASS] A6  a_u = 1/(2N I_u) for an arbitrary smooth coordinate u(V)
+==============================================================================
+B. Arc length, log-odds, Gudermannian, Fisher's angular transformation
+==============================================================================
+  [PASS] B1  ds/dV = sqrt(I(V))  ->  Fisher-Rao arc length s = arcsin V
+  [PASS] B2  d(eta)/dV = I(V) = 1/(1-V^2)   (eta = arctanh V)
+  [PASS] B3  eta is NOT arc length: d(eta)/dV - sqrt(I) != 0
+  [PASS] B4  Fisher information in eta: I_eta = sech^2(eta) = 1 - V^2 (not constant)
+  [PASS] B5  eta = (1/2) log[p/(1-p)]  (half log-odds = Bernoulli natural parameter)
+  [PASS] B6  Gudermannian: d/d(eta) arcsin(tanh eta) = sech eta = d gd/d(eta)
+  [PASS] B7  arcsin(tanh 0) = gd(0) = 0  -> s = gd(eta)
+  [PASS] B8  arcsin(2p-1) = 2 arcsin(sqrt p) - pi/2  (Fisher's angular transformation)
+  [PASS] B9  B8 numerically on 999 grid points
+  [PASS] B10 Fisher-Rao length of (-1,1) is pi
+==============================================================================
+C. Ito SDEs in the arc-length and log-odds coordinates
+==============================================================================
+  [PASS] C1  arc length: infinitesimal variance in s is the constant 1/(2N)
+  [PASS] C2  drift in s = tan(s)(1-2 theta)/(4N) + (sigma/2) cos s,   theta = 2 N mu
+  [PASS] C3  log-odds: infinitesimal variance in eta = cosh^2(eta)/(2N) = I(V)/(2N)
+  [PASS] C4  drift in eta = sigma/2 + (1-theta) sinh(2 eta)/(4N)
+  [PASS] C5  neutral Ito correction in eta is V I(V)/(2N) (referee 2, item 2.2)
+  [PASS] C6  selection skeleton: dV/dt = (sigma/2)(1-V^2)  ->  d(eta)/dt = sigma/2
+==============================================================================
+D. Alpha-connections, scale functions, stationary laws (biallelic)
+==============================================================================
+  [PASS] D1  Gamma^(alpha) (raised) = (1+alpha) V / (1-V^2)
+  [PASS] D2  Amari-Chentsov tensor T_VVV = -2V/(1-V^2)^2
+  [PASS] D3  u_alpha' = (1-V^2)^(-(1+alpha)/2) solves u'' - Gamma^(alpha) u' = 0
+  [PASS] D4  alpha=-1 (m-affine): u_alpha = V
+  [PASS] D4  alpha=+0 (Levi-Civita / arc length): u_alpha = asin(V)
+  [PASS] D4  alpha=+1 (e-affine / log-odds): u_alpha = atanh(V)
+  [PASS] D5  WF generator with symmetric mutation theta = (1/4N) tr_g Hess^(alpha), alpha = 2theta - 1
+  [PASS] D6  scale density s'(V) = (1-V^2)^(-theta) = u_alpha'(V) with alpha = 2 theta - 1
+  [PASS] D7  L_theta u_alpha = 0 on (-1,1): u_alpha is the scale function (local martingale up to the hitting time of +-1)
+  [PASS] D8  infinitesimal variance in u_alpha = I(V)^alpha/(2N) = 1/(2N I_u)
+  [PASS] D8n numeric check of D8 on a grid of (alpha, V)
+  [PASS] D9  stationary density (speed measure) proportional to (1-V^2)^(theta-1)
+  [PASS] D10 beta-parallel volume pi_beta = (1-V^2)^(-(1+beta)/2) satisfies (log pi)' = Gamma^(beta)
+  [PASS] D11 stationary law = parallel volume of the DUAL connection, beta = -alpha = 1 - 2 theta
+  [PASS] D12 pi_alpha * pi_{-alpha} = g = I(V)  (dual parallel volumes multiply to the metric)
+  [PASS] D13 theta = 1/2: Jeffreys density 1/(pi sqrt(1-V^2)) is normalised (stationary by D9 at theta = 1/2)
+  [PASS] D14 density in arc length s: pi_s proportional to cos(s)^(2 theta - 1)
+  [PASS] D15 density w.r.t. Riemannian volume: (1-V^2)^(theta - 1/2) = I(V)^(-alpha/2)
+  [PASS] D16 Laplace-Beltrami in p: p(1-p) h'' + (1/2)(1-2p) h'  (referee 2, item 2.4)
+  [PASS] D17 WF generator at theta = 1/2 equals (1/(4N)) Laplace-Beltrami
+  [PASS] D18 neutral WF generator (theta = 0) lacks the first-order term of Laplace-Beltrami
+  [PASS] D21 Remark 4: speed density 1/(a s') with a = c/g satisfies (log m)' = Gamma*, the dual connection
+  [PASS] D19 Feller class at p=0 for theta=   0: exit     (expected exit)
+  [PASS] D19 Feller class at p=0 for theta= 1/4: regular  (expected regular)
+  [PASS] D19 Feller class at p=0 for theta= 1/2: regular  (expected regular)
+  [PASS] D19 Feller class at p=0 for theta= 3/4: regular  (expected regular)
+  [PASS] D19 Feller class at p=0 for theta=   1: entrance (expected entrance)
+  [PASS] D19 Feller class at p=0 for theta= 3/2: entrance (expected entrance)
+  [PASS] D19 Feller class at p=0 for theta=   2: entrance (expected entrance)
+  [PASS] D20 theta=0   : range of u_(2theta-1) finite = True  <->  boundary accessible = True
+  [PASS] D20 theta=0.25: range of u_(2theta-1) finite = True  <->  boundary accessible = True
+  [PASS] D20 theta=0.5 : range of u_(2theta-1) finite = True  <->  boundary accessible = True
+  [PASS] D20 theta=0.75: range of u_(2theta-1) finite = True  <->  boundary accessible = True
+  [PASS] D20 theta=0.99: range of u_(2theta-1) finite = True  <->  boundary accessible = True
+  [PASS] D20 theta=1   : range of u_(2theta-1) finite = False  <->  boundary accessible = False
+  [PASS] D20 theta=1.5 : range of u_(2theta-1) finite = False  <->  boundary accessible = False
+  [PASS] D20 theta=2   : range of u_(2theta-1) finite = False  <->  boundary accessible = False
+==============================================================================
+E. Multi-allele: cometric (referee 2, item 2.3) and alpha-Laplacian on the simplex
+==============================================================================
+  [PASS] E1  k=2: C g v = v for tangent v
+  [PASS] E2  k=2: 1^T C = 0 and C 1 = 0 (C maps covectors mod 1 into T_p)
+  [PASS] E3  k=2: ambient Moore-Penrose inverse of g is diag(p), which differs from C
+  [PASS] E4  k=2: C equals the Euclidean MP inverse of the compression P g P   max|diff|=1.1e-16
+  [PASS] E5  k=2: MP inverse of the restriction g|T_p (not compressed) differs from C   max|diff|=5.23e-02
+  [PASS] E6  k=2: xi^T C eta reproduces g(v,w) on musical images (cometric)
+  [PASS] E1  k=3: C g v = v for tangent v
+  [PASS] E2  k=3: 1^T C = 0 and C 1 = 0 (C maps covectors mod 1 into T_p)
+  [PASS] E3  k=3: ambient Moore-Penrose inverse of g is diag(p), which differs from C
+  [PASS] E4  k=3: C equals the Euclidean MP inverse of the compression P g P   max|diff|=4.7e-16
+  [PASS] E5  k=3: MP inverse of the restriction g|T_p (not compressed) differs from C   max|diff|=1.22e-01
+  [PASS] E6  k=3: xi^T C eta reproduces g(v,w) on musical images (cometric)
+  [PASS] E1  k=4: C g v = v for tangent v
+  [PASS] E2  k=4: 1^T C = 0 and C 1 = 0 (C maps covectors mod 1 into T_p)
+  [PASS] E3  k=4: ambient Moore-Penrose inverse of g is diag(p), which differs from C
+  [PASS] E4  k=4: C equals the Euclidean MP inverse of the compression P g P   max|diff|=8.3e-17
+  [PASS] E5  k=4: MP inverse of the restriction g|T_p (not compressed) differs from C   max|diff|=1.10e-01
+  [PASS] E6  k=4: xi^T C eta reproduces g(v,w) on musical images (cometric)
+  [PASS] E1  k=6: C g v = v for tangent v
+  [PASS] E2  k=6: 1^T C = 0 and C 1 = 0 (C maps covectors mod 1 into T_p)
+  [PASS] E3  k=6: ambient Moore-Penrose inverse of g is diag(p), which differs from C
+  [PASS] E4  k=6: C equals the Euclidean MP inverse of the compression P g P   max|diff|=2.8e-16
+  [PASS] E5  k=6: MP inverse of the restriction g|T_p (not compressed) differs from C   max|diff|=5.48e-02
+  [PASS] E6  k=6: xi^T C eta reproduces g(v,w) on musical images (cometric)
+  [PASS] E7  k=3: simulated one-generation covariance = C/(2N)   max rel dev 0.002 (MC, R=400000)
+  [PASS] E7  k=4: simulated one-generation covariance = C/(2N)   max rel dev 0.003 (MC, R=400000)
+  [PASS] E8  k=3: inverse Fisher metric equals p_i(delta_ij - p_j) in coordinates (p1,p2)
+  [PASS] E9  k=3: -g^{ij} Gamma^(alpha)m_ij = ((1+alpha)/2)(1 - k p_m)  (so alpha=0 gives LB drift (1/2)(1 - k p_m))
+  [PASS] E10 k=3: Dirichlet(theta,theta,theta) is the parallel volume of the dual connection Gamma^(1-2theta)
+  [PASS] E11 k=3: WF generator, PIM mutation theta per allele = (1/2) tr_g Hess^(alpha) with alpha = 2 theta - 1
+  [PASS] E12 k=4: inverse Fisher metric equals p_i(delta_ij - p_j) at a rational point
+  [PASS] E13 k=4: -g^{ij} Gamma^(alpha)m_ij = ((1+alpha)/2)(1 - k p_m) at the point
+  [PASS] E14 k=4: Dirichlet(theta,...,theta) is the parallel volume of Gamma^(1-2theta) at the point
+==============================================================================
+F. Temporal statistics, exact moments, Fisher information about N_e
+==============================================================================
+  [PASS] F1  (Delta V)^2 = 4 (y-x)^2
+  [PASS] F2  (Delta V)^2 I(Vbar) = 4(y-x)^2/(1 - Vbar^2) = (x-y)^2/(z(1-z)),  z = (x+y)/2  [corrected Eq.]
+  [PASS] F3  with the factor 2 in place of 4 the chain fails by a factor of 2
+  [PASS] F4  Pollak F_k for K=2 alleles equals (x-y)^2/(z(1-z)) (the Fisher-weighted statistic)
+  [PASS] F5  Nei-Tajima F_c for K=2 alleles equals (x-y)^2/(z - xy)
+  [PASS] F6  per-locus relation F_c = F_k / (1 + F_k/4)  (F_c < F_k whenever x != y)
+  [PASS] F7  E[p'(1-p') | p] = p(1-p)(1 - 1/(2N))  (exact, binomial)
+  [PASS] F8  N=50, t=20: 1 - (1 - 1/(2N))^t = 0.18209 versus the linear t/(2N) = 0.2   exact 0.182093
+  [PASS] F9  MC: E[I(V_0)(V_t - V_0)^2] = 1 - (1 - 1/(2N))^t  (exact in the discrete model)   MC 0.18232 +/- 0.00041, exact 0.18209
+  [PASS] F10 Gaussian scale model, kappa=0: I(N) = 1/(2 N^2) per locus
+  [PASS] F11 with sampling noise kappa: CV_CRB = sqrt(2/L) (1 + kappa N / c)
+  [PASS] F12 L=100: sqrt(2/L) = 0.1414
+  [PASS] F13 (Delta s)^2 = (Delta V)^2 I(Vbar) + O(Delta V^4)  (no d^3 term)
+  [PASS] F14 exact: E[(x-y)^2 | p0] = h0[(1-lam^t)(1-1/(2St)) + kappa]  (plan II, unequal S0, St)   chain 0.037436568518782 formula 0.037436568518762
+  [PASS] F15 exact: E[z(1-z) | p0] = h0 - E[(x-y)^2 | p0]/4   diff 1.1e-13 (floating-point level)
+  [PASS] F16 [F_s(1-kappa/4) - kappa] / [(1+F_s/4)(1-1/(2St))] = 1 - lam^t when F_s takes its expectation
+  [PASS] F17 relative CR bound: N sqrt(1/(L I_phi)) = sqrt(1/(L I_N))/N = 1/(N sqrt(L I_N))
+        For reference (not used in the paper): the linear Gaussian bound sqrt(2/L)(1 + kappa N/c), c = t/2,
+        which differs from the 'Gaussian' column of Table 2 (exact accumulation; see check H4):
+          N=   50, t=20, kappa=0.01, L=100: 0.148
+          N=  100, t=20, kappa=0.01, L=100: 0.156
+          N=  250, t=20, kappa=0.01, L=100: 0.177
+          N=  500, t=20, kappa=0.01, L=100: 0.212
+          N= 1000, t=20, kappa=0.01, L=100: 0.283
+==============================================================================
+G. Kimura spectrum (normalisation stated: time in generations)
+==============================================================================
+  [PASS] G1  n=1: L f_n = -n(n+1)/(4N) f_n,  f_n = (1-V^2) C^(3/2)_(n-1)(V)
+  [PASS] G1  n=2: L f_n = -n(n+1)/(4N) f_n,  f_n = (1-V^2) C^(3/2)_(n-1)(V)
+  [PASS] G1  n=3: L f_n = -n(n+1)/(4N) f_n,  f_n = (1-V^2) C^(3/2)_(n-1)(V)
+  [PASS] G1  n=4: L f_n = -n(n+1)/(4N) f_n,  f_n = (1-V^2) C^(3/2)_(n-1)(V)
+  [PASS] G1  n=5: L f_n = -n(n+1)/(4N) f_n,  f_n = (1-V^2) C^(3/2)_(n-1)(V)
+  [PASS] G1  n=6: L f_n = -n(n+1)/(4N) f_n,  f_n = (1-V^2) C^(3/2)_(n-1)(V)
+  [PASS] G2  eigenfunctions orthogonal in L^2(I(V) dV)  (I dV = speed measure at theta = 0)
+  [PASS] G3  n=1 eigenfunction is the heterozygosity (1-V^2)/2, decaying at the leading rate 1/(2N)
+  [PASS] G4  slowest even mode with mutation: rate 1/(2N) + 2 mu  (mu = theta/(2N); Fig. 1 burn-in)
+==============================================================================
+H. Numbers quoted in the text
+==============================================================================
+  [PASS] H1  Fig. 1: 6000 generations is at least 9 slowest-even-mode relaxation times (exactly 9 at theta = 1/4)   {0.25: 9.0, 0.5: 12.0, 1.0: 18.0, 2.0: 30.0}
+  [PASS] H2  N=1000, t=20: t/(2N) = 0.01 = kappa = 1/200 + 1/200 (S=100 diploids)
+  [PASS] H3  regime A, N=50: exact Cramer-Rao bound on relative error = 0.120 (Table 2)   0.1195
+  [PASS] H4  regime A, N=50: Gaussian bound (exact accumulation, sampling noise) = 0.164; information ratio = 1.89   0.1645, ratio 1.893
+  [PASS] H5  regime A, N=1000: exact/Gaussian information ratio = 1.09   1.0856
+  [PASS] H6  quadrature converged: exact bound at N=1000 equal for 400 and 1200 nodes to 6 decimals   0.27409447 vs 0.27409447
+==============================================================================
+I. Curvature in Fisher-Rao arc length (Proposition 4) and the entropy bound (Corollary 2)
+==============================================================================
+  [PASS] I1  in arc length s, 4N L_theta f = f'' - U' f' with U' = alpha tan s (chain rule, V = sin s)
+  [PASS] I2  Bakry-Emery curvature U'' = alpha * I(V), I = 1/(1 - V^2) at V = sin s
+  [PASS] I3  from the definitions Gamma(f) = f'^2 and Gamma_2(f) = f''^2 + U'' f'^2
+  [PASS] I4  CD(alpha, 1+alpha): Gamma_2 - alpha Gamma - (Lf)^2/(1+alpha) = alpha/(1+alpha) (f'' + tan s f')^2
+  [PASS] I5  spectrum of 4N L_theta: Jacobi P_k^(theta-1,theta-1)(V) has eigenvalue -k(k+alpha), k = 0..5; gap 1+alpha = 2 theta at k = 1
+  [PASS] I6  Lichnerowicz bound rho n/(n-1) with rho = alpha, n = 1+alpha equals the gap 1+alpha (sharp)
+  [PASS] I7  stationary density in s is cos^alpha s = exp(-U); (log)'' = -alpha sec^2 s, log-concave iff alpha >= 0
+  [PASS] I8  for alpha < 0 the curvature is unbounded below: alpha sec^2 s -> -oo as s -> pi/2
+  [PASS] I9  Corollary 2: twice the gap 2 theta, in generations, is 2 * 2 theta/(4N) = 2 mu, mu = theta/(2N)
+  [PASS] I10 theta=0.25: Corollary 2, D(tau) <= exp(-4 theta tau) D(0) (rate 2 mu per generation) for h0 ~ (1+V)^m, m = 1,2,3,4,6   max ratio 0.9874
+  [PASS] I11 theta=0.25: late decay rate of D equals twice the gap, 2(1+alpha) = 1 (tau units)   rates [1.0, 1.0, 1.0, 1.0, 1.0]
+  [PASS] I10 theta=0.4: Corollary 2, D(tau) <= exp(-4 theta tau) D(0) (rate 2 mu per generation) for h0 ~ (1+V)^m, m = 1,2,3,4,6   max ratio 0.9893
+  [PASS] I11 theta=0.4: late decay rate of D equals twice the gap, 2(1+alpha) = 1.6 (tau units)   rates [1.6, 1.6, 1.6, 1.6, 1.6]
+  [PASS] I10 theta=0.55: Corollary 2, D(tau) <= exp(-4 theta tau) D(0) (rate 2 mu per generation) for h0 ~ (1+V)^m, m = 1,2,3,4,6   max ratio 0.9907
+  [PASS] I11 theta=0.55: late decay rate of D equals twice the gap, 2(1+alpha) = 2.2 (tau units)   rates [2.2, 2.2, 2.2, 2.2, 2.2]
+  [PASS] I10 theta=0.75: Corollary 2, D(tau) <= exp(-4 theta tau) D(0) (rate 2 mu per generation) for h0 ~ (1+V)^m, m = 1,2,3,4,6   max ratio 0.9921
+  [PASS] I11 theta=0.75: late decay rate of D equals twice the gap, 2(1+alpha) = 3 (tau units)   rates [3.0, 3.0, 3.0, 3.0, 3.0]
+  [PASS] I10 theta=1.0: Corollary 2, D(tau) <= exp(-4 theta tau) D(0) (rate 2 mu per generation) for h0 ~ (1+V)^m, m = 1,2,3,4,6   max ratio 0.9933
+  [PASS] I11 theta=1.0: late decay rate of D equals twice the gap, 2(1+alpha) = 4 (tau units)   rates [4.0, 4.0, 4.0, 4.0, 4.0]
+  [PASS] I10 theta=2.0: Corollary 2, D(tau) <= exp(-4 theta tau) D(0) (rate 2 mu per generation) for h0 ~ (1+V)^m, m = 1,2,3,4,6   max ratio 0.9958
+  [PASS] I11 theta=2.0: late decay rate of D equals twice the gap, 2(1+alpha) = 8 (tau units)   rates [8.0, 8.0, 8.0, 8.0, 8.0]
+  [PASS] I10 theta=4.0: Corollary 2, D(tau) <= exp(-4 theta tau) D(0) (rate 2 mu per generation) for h0 ~ (1+V)^m, m = 1,2,3,4,6   max ratio 0.9976
+  [PASS] I11 theta=4.0: late decay rate of D equals twice the gap, 2(1+alpha) = 16 (tau units)   rates [16.0, 16.0, 16.0, 16.0, 16.0]
+==============================================================================
+J. Fisher information about selection (Section 6: Propositions 5 and 6, Remarks 6 to 8)
+==============================================================================
+  [PASS] J1 binomial generation: score for gamma at gamma = 0 is X/n - p (the frequency change)   score = X/n - p
+  [PASS] J2 per-generation information about gamma = p(1-p)/(2N) = 1/(8 N I(V))   i(p) = -p*(p - 1)/n
+  [PASS] J3 k = 3: score for gamma_i at gamma = 0 is X_i/n - p_i, and the scores sum to zero (gamma is a covector)
+  [PASS] J4 k = 3: E[C(p') | p] = (1 - 1/n) C(p) (multinomial second moments)
+  [PASS] J5 Proposition 5(b): Var(p_T - p_0) = h0 (1 - lambda^T), discrete chain, Ne = 20, T = 1, 5, 20, 100   max rel. dev. 6.8e-14
+  [PASS] J6 Proposition 5(a,b) by enumeration of all 343 census paths (Ne = 3, T = 3): score = p_T - p_0 on every path   max |score - (p_T - p_0)| = 3.1e-10
+  [PASS] J6b path information = h0 (1 - lambda^T) = 91/972   0.093621399192 vs 0.093621399177
+  [PASS] J7 Proposition 5(c): Fisher information of p_T alone = h0 (1 - lambda^T) (Ne = 20, T = 10)   0.0469707796 vs 0.0469707796
+  [PASS] J8 Proposition 5(b), k = 3: exact endpoint information matrix for (gamma_1, gamma_2) = (1 - lambda^T) C(p0)   max abs dev 8.2e-12
+  [PASS] J9 Proposition 6(b): u = Kimura's fixation probability and g = (u - x)/gamma solve the exit equations of Brownian motion with drift gamma
+  [PASS] J10 max over p0 of (u_gamma(p0) - p0)/gamma = 1/4 - gamma^2/72 + O(gamma^4)   maximiser p0 = 1/2 + (-1/12) gamma + O(gamma^2)
+  [PASS] J10b sup over a grid of (p0, gamma), |gamma| in [1e-4, 100], of the whole-history information is <= 1/4   sup = 0.2499999998
+  [PASS] J11 Fig. 3a: exact whole-history information (Ne = 100) equals h0 at gamma = 0, is within 2% of the diffusion value for |gamma| <= 2 and within 7% for |gamma| <= 8   max rel. dev. 0.0187 (|gamma| <= 2), 0.0661 (all); |I(0) - h0| = 2.3e-12
+  [PASS] J11b the discrete-diffusion difference is a finite-size effect of order sigma = gamma/(2 Ne): at |gamma| = 8, p0 = 1/2 it falls about fourfold from Ne = 100 to Ne = 400   0.0641 -> 0.0167
+  [PASS] J12 Table S4: dA/dgamma = E[(p_t - p_0) 1{counts}] agrees with central differences of the selected chain   max rel. dev. 1.6e-10
+  [PASS] J13 retained fractions quoted: regime A 0.95 (Ne = 50) to 0.50 (Ne = 1000); regime B 0.72 (Ne = 50) to 0.14 (Ne = 800)
+  [PASS] J13b closed-form lower bound (Remark 8) <= exact retention, and within 0.005 of it in all eight designs   max gap 0.0048
+  [PASS] J13c linear_retention reproduces the saved values (Ne = 1000, regime A: 0.500)
+  [PASS] J14 orthogonality of gamma and Ne at gamma = 0 in the two-sample designs: |corr| < 1e-10   max |corr| 1.2e-11
+  [PASS] J15 Proposition 5(d): d P_gamma(fixation)/d gamma at gamma = 0 equals p0(1 - p0) in the discrete chain (three cases)   max abs dev 1.6e-10
+  [PASS] J16 tr C(p) = 1 - sum p_i^2 (k = 3), so tr I_T = H_0 - E H_T
+  [PASS] J16b Proposition 6(c): D(P_gamma || P_0) = gamma (u - p0)/2, and both divergences equal gamma^2 h0/2 to second order
+  [PASS] J16c design bound with D(P_0||P_gamma) alone: power - level <= |gamma| sqrt(L h0)/2, so level 0.05 and power 0.8 need L >= 9/gamma^2 at p0 = 1/2
+==============================================================================
+K. Third revision (R3): Appendix A, Remarks 3 and 4, Section 5 sensitivity, Section 6 scope
+==============================================================================
+  [PASS] K1  Appendix A, step 1: Gamma^(1)m_ij = -delta_ij p_m (delta_mi - p_i)/p_i^2 + p_m/p_k, from the definition, k = 3, 4, 5
+  [PASS] K1b Appendix A, step 2: sum_l g^{ml} = p_m p_k, sum_ij g^ij = p_k (1 - p_k), sum_i (1-p_i)(delta_mi - p_i)/p_i = (1-p_m)^2/p_m - (k-2) + 1 - p_k - p_m
+  [PASS] K2  Appendix A, step 3: -sum_ij g^ij Gamma^(1)m_ij = 1 - k p_m, k = 3, 4, 5
+  [PASS] K3  Appendix A, step 4: sum_j Gamma^(1)j_{ji} = -1/p_i + 1/p_k, so rho_1 = prod_l p_l^-1 (k = 3, 4, 5)
+  [PASS] K3c Appendix A.3: rho_beta = prod p_l^-(1+beta)/2 is the parallel volume of Gamma^(beta) for every beta; beta = 1 - 2 theta gives exponent theta - 1 (Dirichlet); det g^{-1} = prod_{l<=k} p_l, so sqrt(det g) = rho_0 (k = 3, 4, 5, general point)
+  [PASS] K3d Appendix A.4: sum_i d_i g^ij = 1 - k p_j and rho^-1 sum_i d_i(rho g^ij) = theta (1 - k p_j) for the Dirichlet density (k = 3, 4, 5, general point)
+  [PASS] K3e Appendix A.4: the Dirichlet density solves the stationary forward equation sum_ij d_i d_j (g^ij rho) - sum_j d_j (theta (1 - k p_j) rho) = 0, and rho g^lj carries the factor p_l^theta (k = 3, 4, 5)
+  [PASS] K3b mutation convention: rate nu to a type drawn uniformly from k types gives drift nu (1/k - p_m) = theta (1 - k p_m)/(4N), theta = 4 N nu / k (k = 2: 2 N nu)
+  [PASS] K4  Remark 3: exchangeable haploid reproduction (N = 6, non-multinomial law, k = 3): E(Delta p) = 0 and Cov(Delta p | p) = c_N C(p) with c_N = Var(nu_1)/(N-1) = P(two genes share a parent)   max dev 3.9e-16, c_N = 0.500000, multinomial value 1/N = 0.166667
+  [PASS] K4b the one-generation law is not binomial: P(p' = 1 | p = 1/2) = 0.2094 exceeds the binomial value 2^-6 = 0.0156
+  [PASS] K5  Remark 3: two isolated demes of n genes: Var(Delta pbar) = pbar(1-pbar)/(2n) - (p1-p2)^2/(8n), not a function of pbar alone
+  [PASS] K6  Remark 4: Poisson family, mean parameter m: I(m) = 1/m and Gamma^(alpha)(m) = -(1 + alpha)/(2 m)
+  [PASS] K6b the diffusion with a = 4m = 4 g^{-1} and the connection Gamma^(alpha) has constant drift 1 + alpha: BESQ^delta, delta = 1 + alpha (generator 2 m f'' + delta f')
+  [PASS] K6c scale density exp(int Gamma^(alpha)) = m^{-(1+alpha)/2} = m^{-delta/2}; its integral at 0 is finite iff alpha < 1 (alpha = -1, 0, 1/2 finite; 1, 3/2, 2 infinite), as theta < 1 for Wright-Fisher
+  [PASS] K6d near p = 0 the Wright-Fisher generator (1/4N)(p f'' + theta f') has first/second-order coefficient ratio theta/p, that of BESQ^delta (2x f'' + delta f') with delta = 2 theta = 1 + alpha
+  [PASS] K7  Remark 4: with Gamma = -2b/a, (a/2)(f'' - Gamma f') = (a/2) f'' + b f' for every drift b, and u' satisfying u'' = Gamma u' has L u = 0
+  [PASS] K7b the speed density 1/(a u') with a = c/g has logarithmic derivative g'/g - Gamma = Gamma*, the dual connection (dual parallel volume)
+  [PASS] K8  Cramer-Rao with bias b(p) = (c-1)p: the shrinkage estimator c * phat attains (1+b')^2/I + b^2 and lies below the unbiased bound 1/I = p(1-p)/n when c < 1 is close to 1
+  [PASS] K9  Proposition 6(a): observed information -d^2 log L/d gamma^2 = <p>_tau for every gamma (exactly quadratic log-likelihood); MLE (X_t - X_0)/<p>
+  [PASS] K10 Section 5: the design-law bound of the sensitivity script equals the saved exact bound in all eight designs   max rel. dev 3.1e-15; table mass deviation 2.0e-11
+  [PASS] K10b the exact bound moves by less than 10.4% (regime A, maximum 10.33%) and 6.7% (regime B, maximum 6.63%) across the alternative initial laws   A 0.10330, B 0.06633
+  [PASS] K10c efficient information about Ne with a one-parameter initial-law family unknown is at least 99.5% of the known-law information; finite-difference step stable to 1e-3   min ratio 0.99526, step stability 1.9e-04
+==============================================================================
+L. Third revision (R3), second pass: exponential-family lemma, curvature for k >= 3, sharper test bound, the exact chain
+==============================================================================
+  [PASS] L1 Remark 4 lemma, multinomial (k = 3, 4, general point): -g^ij Gamma^(alpha)m_ij = ((1+alpha)/2) d_i g^im, so the alpha-family of drifts is ((1+alpha)/4) div a
+  [PASS] L1b the identity -g^ij Gamma^(1)m_ij = d_i g^mi holds for a generic Hessian metric (phi = x1^3 + x1 x2^2 + x2^4 + x1^2 x2, exact at a rational point)
+  [PASS] L2 one dimension: the lambda-point integral has Ito drift (lambda/2) a'; with lambda = theta it is the symmetric-mutation drift in p and in V (Ito 0, Stratonovich 1/2, Hanggi-Klimontovich 1); stationary density a^(lambda-1) = Beta(theta, theta)
+  [PASS] L3 after Proposition 3 (k = 3): R^(alpha) = (1 - alpha^2) R^(0) with c = (1+alpha)/2, the exponential connection is flat, and the Fisher metric has sectional curvature 1/4 (sphere of radius 2)   sectional curvature 1/4
+  [PASS] L4 Proposition 6(c): at p0 = 1/2, I_inf(gamma) = tanh(gamma/2)/(2 gamma) < h0, so min(D01, D10) = gamma^2 I_inf/2 and level 0.05, power 0.8 need L >= 8 (0.75)^2/(gamma tanh(gamma/2)): 10 replicates at |gamma| = 1, 3 at |gamma| = 2   L(1) = 9.7378, L(2) = 2.9543
+  [PASS] L5 Section 6: for the chain with Ne = 100 the whole-history relative entropies differ from (KL) by at most 1.01% for |gamma| <= 2 and 4.15% for |gamma| <= 8   0.01009, 0.04149
+  [PASS] L5b the chain-diffusion gap halves when Ne doubles (ratios between 1.8 and 2.2), i.e. it scales as sigma = gamma/(2 Ne)   ratios 1.933 to 2.077
+  [PASS] L5c with the exact chain values at Ne = 100 the replicate numbers are the same: 10 at |gamma| = 1 and 3 at |gamma| = 2
+  [PASS] L6 the exact chain relative entropy by forward propagation of the law (no fundamental matrix) equals the fundamental-matrix value (Ne = 5, gamma = 1)   0.113526125422546 vs 0.113526125422546
+  [PASS] L7 for the chain, 2 D(P_0||P_gamma)/gamma^2 -> h0 = 1/4 as gamma -> 0 (Ne = 20 and 100, p0 = 1/2): the same leading term as (KL)   0.249994 to 0.250006
+  [PASS] L8 Discussion: half of the whole-history information about gamma at neutrality is reached after ln 2/(-ln lambda) generations, within 0.3% of 2 Ne ln 2 for Ne >= 100   Ne = 100: 138.28 vs 138.63
+  [PASS] L9 Remark 6: one generation of genic selection is an exponential tilt; the multinomial information about (gamma_1, gamma_2) at gamma = 0 is C(p)/(2 Ne) (k = 3)
+  [PASS] L10 Proposition 6(b): max over p0 of I_inf(gamma) = [gamma coth gamma - 1 + log(sinh gamma/gamma)]/(2 gamma^2), attained at p0 = 1/2 - log(sinh gamma/gamma)/(2 gamma) (phi' = 1 there)   six values of gamma, to 1e-12
+  [PASS] L10b the series of the closed forms: maximum 1/4 - gamma^2/72 + O(gamma^4), maximiser 1/2 - gamma/12 + gamma^3/360 + O(gamma^5)
+  [PASS] L10c the closed form equals the brute-force maximum over a grid of p0 (|gamma| from 1e-3 to 100, both signs) and is below 1/4   largest value 0.249999986108
+  [PASS] L10d log(sinh x/x) < x^2/6 and x coth x - 1 < x^2/3 for x > 0 (grid), and the product formulas behind them (truncated, x = 1.7)
+  [PASS] L11 Remark 6: one generation of genic selection (before sampling) is the exact translation theta_l -> theta_l + log((1+s_l)/(1+s_k)) of the natural parameters (k = 3)
+  [PASS] L12 Remark 7: from p0 = 1/2 the bound on power minus level is 0.240 at |gamma| = 1 (below 1/4) and 0.436 at |gamma| = 2 (below 0.44)   0.2403, 0.4363
+  [PASS] L13 design rule S = 2 Ne/t (kappa = t/(2 Ne)) gives S = 100 in regime A at Ne = 1000, where (retain) = 0.500; Section 5: linearisation +10.4 and standardisation -6.5 points at Ne = 50   (retain) = 0.50006, 10.38, -6.52
+  [PASS] L14 Remark 7: whatever the starting frequencies, at least 10 replicates at |gamma| = 1 and 3 at |gamma| = 2 (bound with the maximum (Imax): 9.48 and 2.70)   9.484, 2.695
+  [PASS] L15 Proposition 5(e): one-generation KL = n[log(1 + sigma p) - p log(1 + sigma)]; chain D(P_0||P_gamma) <= (gamma^2/2)(1 - lambda^T) h0 max(1, (1+sigma)^-2) (Ne = 5, 20, 100; T = infinity and T = 4)   largest ratio to the bound 0.997728; T = 4: 0.093755 <= 0.112452
+  [PASS] L15b for the chain at least 9 replicates at |gamma| = 1 when Ne >= 9 and 3 at |gamma| = 2 when Ne >= 18 (8 and 2 just below)
+  [PASS] L16 Section 5: with integer Ne and integer step d the Hammersley-Chapman-Robbins bound 4d^2/chi_d with L loci agrees with the reported 1/(Ne sqrt(L I1)) within 0.05%, for Ne and for 1/Ne, in all eight designs of Section 5   largest relative difference 3.95e-04
+  [PASS] L17 Scope of the floor: the prior cos^2(pi gamma/(2A))/A on |gamma| <= A is normalised with information pi^2/A^2; van Trees bound 4A^2/(A^2 + 4 pi^2) = 2.47 at A = 8, tending to 4   J = 0.15421103, bound 2.4739
+  [PASS] L18 Remark 7: total variation of the fate at p0 = 1/2 is 0.231 (|gamma| = 1) and 0.381 (|gamma| = 2), below the upper bounds 0.2403 and 0.4363; the normal approximation (z_0.95 + z_0.80)^2/(gamma^2 I) with I from I_inf(1) = 0.231 to 1/4 gives 25 to 27 replicates at |gamma| = 1   0.2311, 0.3808; L 24.73 to 26.76
+  [PASS] L19 Appendix A.4: 4 Ne L_theta maps each homogeneous polynomial of degree n to -n(n - 1 + k theta) times itself plus lower degree (k = 3, n <= 4), so the moments of an invariant law are fixed
+  [PASS] L20 Corollary 3: the estimator (p_T - p0)/[(1 - lambda^T) h0] has dE/dgamma = 1 at gamma = 0 and attains the floor 1/[(1 - lambda^T) h0] (Ne = 5, T = 3)   derivative 1.00000000, variance 17.571604 vs 17.571604
+  [PASS] L21 Remark 8: with the asymmetric initial law U(0.05, 0.35) (Ne = 50, t = 10, S = 25) the correlation of the scores for gamma and Ne is not zero   corr = 1.033e-02
+  [PASS] L22 Remark 8: for census data the score for gamma is p_{t+1} - p_t in every generation (any n = 2 Ne), and E_Ne(p_T - p_0) = 0 for every Ne (Ne = 3 to 42.5): the score of Proposition 5(a); census data determine Ne, so no cross information with Ne is needed   max |E p' - p| = 8.9e-16
+  [PASS] L23 Remark 4 / curvature paragraph: for k = 3, 4, 5 the generator annihilates p_1 at theta = 0 and log(p_1/p_k) at theta = 1 (flat connection, affine coordinates are local martingales), and not at other theta; for k = 3 the curvature at alpha = 2 (theta = 3/2) is -3 R^(0), nonzero
+  [PASS] L24 Results of Section 5: moment estimators' RMSE is 1.06 to 1.45 times the exact bound at Ne = 50 and 0.97 to 1.06 for Ne >= 250 (unrounded values), within 6.5% of it for Ne >= 250   1.0646-1.4480; 0.9691-1.0649
+  [PASS] L25 Remark 8 / Table S4: the exact retained information exceeds (retain) by at most 0.0048 before rounding, below 0.005 in all eight designs   max excess 0.00476
+  [PASS] L26 Section 5: the finite-difference step is the larger of 1 and the nearest integer to 0.01 Ne in the code (d = 1, 1, 2, 5, 10 in regime A and 1, 2, 8 in regime B, so d = 2 at Ne = 250), hence Ne +- d are integers   {50: 1, 100: 1, 250: 2, 500: 5, 1000: 10, 200: 2, 800: 8}
+==============================================================================
+ALL CHECKS PASSED

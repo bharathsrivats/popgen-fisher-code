@@ -1,0 +1,25 @@
+python 3.13.18; numpy 2.5.3 scipy 1.18.1 sympy 1.14.0 mpmath 1.3.0 matplotlib 3.11.2
+selection_information exit 0
+initial_law_sensitivity exit 0
+chain_relative_entropy exit 0
+verify_identities exit 0
+validate_exact_tables exit 0
+run_benchmark exit 0
+make_tables exit 0
+make_benchmark_figure exit 0
+make_stationary_figure exit 0
+benchmark_results.json: 868 values compared (runtime excluded), 0 differ
+benchmark_raw.npz: 56 of 56 arrays identical
+table rows: 9 of 9 files identical
+make_tables log identical: True
+stationary_check.json identical: True
+stationary samples: 4 of 4 arrays identical
+verify_identities.py: 225 PASS, 0 FAIL; check lines identical to saved log: True
+validate_exact_tables.py output identical apart from timings: True
+selection_information.json: 2527 values compared (runtime excluded), 0 differ
+selection_information.py output identical to saved log apart from the run time: True
+initial_law_sensitivity.json: 266 values compared (runtime excluded), 0 differ
+initial_law_sensitivity.py output identical to saved log apart from the run time: True
+chain_relative_entropy.json: 751 values compared (runtime excluded), 0 differ
+chain_relative_entropy.py output identical to saved log apart from the run time: True
+DONE

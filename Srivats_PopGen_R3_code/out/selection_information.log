@@ -1,0 +1,13 @@
+regime A Ne=   50: census bound 0.035812  two samples 0.034140  retained 0.953 (linear lower bound 0.952)  SD floor per locus 5.41  corr(Ne,gamma) +3.9e-14
+regime A Ne=  100: census bound 0.018760  two samples 0.017086  retained 0.911 (linear lower bound 0.909)  SD floor per locus 7.65  corr(Ne,gamma) -5.0e-13
+regime A Ne=  250: census bound 0.007719  two samples 0.006199  retained 0.803 (linear lower bound 0.800)  SD floor per locus 12.70  corr(Ne,gamma) -1.9e-13
+regime A Ne=  500: census bound 0.003896  two samples 0.002614  retained 0.671 (linear lower bound 0.667)  SD floor per locus 19.56  corr(Ne,gamma) +1.5e-13
+regime A Ne= 1000: census bound 0.001957  two samples 0.000988  retained 0.505 (linear lower bound 0.500)  SD floor per locus 31.81  corr(Ne,gamma) +2.6e-12
+regime B Ne=   50: census bound 0.011952  two samples 0.008573  retained 0.717 (linear lower bound 0.715)  SD floor per locus 10.80  corr(Ne,gamma) +4.2e-14
+regime B Ne=  200: census bound 0.003090  two samples 0.001197  retained 0.387 (linear lower bound 0.385)  SD floor per locus 28.91  corr(Ne,gamma) +3.2e-13
+regime B Ne=  800: census bound 0.000779  two samples 0.000106  retained 0.136 (linear lower bound 0.135)  SD floor per locus 97.03  corr(Ne,gamma) +1.2e-11
+sup over (p0, gamma) of the whole-history information: 0.2499999998
+p0=0.5: discrete (Ne=100) at gamma=0 0.2500000000, h0 = 0.2500000000
+p0=0.2: discrete (Ne=100) at gamma=0 0.1600000000, h0 = 0.1600000000
+p0=0.05: discrete (Ne=100) at gamma=0 0.0475000000, h0 = 0.0475000000
+figure 3 written; done in 16 s
